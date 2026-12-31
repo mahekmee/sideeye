@@ -1,0 +1,37 @@
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# env / secrets
+.env
+.env.*
+*.pem
+*.key
+configs/my.yaml
+configs/*.local.yaml
+
+# sideeye runtime
+.sideeye/
+runs/
+*.db
+*.sqlite
+*.sqlite3
+
+# ide/os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# node (dashboard later)
+node_modules/

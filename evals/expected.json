@@ -1,0 +1,19 @@
+{
+  "golden": "basic",
+  "must_find": [
+    {"path": "app.py", "title_contains": "eval"},
+    {"path": "app.py", "title_contains": "exec"},
+    {"path": "app.py", "title_contains": "subprocess"},
+    {"path": "vulns.py", "title_contains": "yaml.load"},
+    {"path": "vulns.py", "title_contains": "Pickle"},
+    {"path": "vulns.py", "title_contains": "hardcoded"},
+    {"path": "requirements.txt", "title_contains": "dependency"},
+    {"path": "package.json", "title_contains": "npm"},
+    {"path": "agent.py", "title_contains": "prompt"},
+    {"path": "agent.py", "title_contains": "shell"}
+  ],
+  "forbidden": [
+    {"title_contains": "false positive"}
+  ],
+  "max_fp": 2
+}

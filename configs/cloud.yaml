@@ -1,0 +1,35 @@
+# cloud/BYOK: use your own model key. You are responsible for what leaves your machine.
+# sideeye still redacts secrets before prompts by default.
+
+run:
+  mode: cloud
+  autonomy: approve
+  max_findings: 200
+  fail_on: high
+
+llm:
+  provider: anthropic        # anthropic | openai_compatible
+  model: claude-sonnet-4-5
+  base_url: ""
+  api_key_env: ANTHROPIC_API_KEY
+  temperature: 0
+  max_tokens: 4096
+  timeout_seconds: 120
+
+privacy:
+  mode: cloud
+  redact_secrets: true
+  allow_code_egress: true    # explicit opt-in: code context may be sent to configured provider
+
+scanners:
+  semgrep: true
+  gitleaks: true
+  osv: true
+  bandit: true
+  npm_audit: true
+  osv_lookup: true   # package name+version only sent to api.osv.dev
+
+reporting:
+  format: [cli, json, sarif]
+  output_dir: .sideeye/runs
+  create_issues: false

@@ -1,0 +1,37 @@
+# sideeye local profile: NOTHING leaves your machine.
+# Requires a local model server (Ollama recommended).
+
+run:
+  mode: local            # local | hybrid | cloud
+  autonomy: approve      # suggest | approve | auto_own (auto_own = owned repos only)
+  max_findings: 200
+  fail_on: high          # none | low | medium | high | critical
+
+llm:
+  provider: ollama       # ollama | openai_compatible | anthropic | fake
+  model: qwen2.5-coder:7b-instruct   # pick based on your VRAM; 32b if you have it
+  base_url: http://localhost:11434
+  api_key_env: ""        # local models usually don't need a key
+  temperature: 0
+  max_tokens: 4096
+  timeout_seconds: 120
+
+privacy:
+  mode: local
+  redact_secrets: true
+  allow_code_egress: false   # hard-enforced in local mode
+
+scanners:
+  semgrep: true
+  gitleaks: true
+  osv: true
+  bandit: true
+  npm_audit: true
+  # OSV.dev CVE lookup sends ONLY package name+ecosystem+version (never code).
+  # false = fully offline. Set true if you want CVE matching.
+  osv_lookup: false
+
+reporting:
+  format: [cli, json, sarif]
+  output_dir: .sideeye/runs
+  create_issues: false       # always requires human approval

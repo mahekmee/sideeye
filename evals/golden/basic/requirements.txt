@@ -1,0 +1,4 @@
+# loose pins for eval
+pyyaml>=5.0
+requests>=2.0
+httpx==0.27.0

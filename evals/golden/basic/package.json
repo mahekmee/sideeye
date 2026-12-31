@@ -1,0 +1,7 @@
+{
+  "name": "golden-eval",
+  "dependencies": {
+    "express": "^4.18.2",
+    "lodash": "latest"
+  }
+}

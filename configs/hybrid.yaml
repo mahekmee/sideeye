@@ -1,0 +1,35 @@
+# hybrid: local models for code reasoning, cloud model allowed ONLY for redacted summaries.
+# CODE NEVER LEAVES in this profile unless you flip allow_code_egress (don't).
+
+run:
+  mode: hybrid
+  autonomy: approve
+  max_findings: 200
+  fail_on: high
+
+llm:
+  provider: openai_compatible
+  model: gpt-4o-mini
+  base_url: https://api.openai.com/v1
+  api_key_env: OPENAI_API_KEY
+  temperature: 0
+  max_tokens: 4096
+  timeout_seconds: 120
+
+privacy:
+  mode: hybrid
+  redact_secrets: true
+  allow_code_egress: false   # keep false; gateway sends redacted context only
+
+scanners:
+  semgrep: true
+  gitleaks: true
+  osv: true
+  bandit: true
+  npm_audit: true
+  osv_lookup: true   # package name+version only sent to api.osv.dev
+
+reporting:
+  format: [cli, json, sarif]
+  output_dir: .sideeye/runs
+  create_issues: false

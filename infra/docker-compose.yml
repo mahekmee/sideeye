@@ -1,0 +1,61 @@
+# sideeye local stack (Linux/WSL2). MVP runs fine without this; compose is for the full stack.
+# Usage:
+#   docker compose -f infra/docker-compose.yml --profile local-models up
+# Notes: gVisor runtime is required for sandbox profile (Linux). See docs.
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    command: ["python", "-m", "uvicorn", "apps.api.main:app", "--host", "0.0.0.0", "--port", "8787"]
+    ports:
+      - "8787:8787"
+    environment:
+      SIDEEYE_CONFIG: /app/configs/local.yaml
+    volumes:
+      - ../:/app
+      - sideeye_runs:/app/.sideeye
+    depends_on:
+      - postgres
+      - redis
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: sideeye
+      POSTGRES_USER: sideeye
+      POSTGRES_PASSWORD: sideeye
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  ollama:
+    profiles: ["local-models"]
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+
+  # Optional durable workflow backend for `sideeye workflow worker/start`.
+  # Start with: docker compose -f infra/docker-compose.yml --profile temporal up temporal
+  # Keep this local/trusted: Temporal history contains finding metadata (never raw secrets).
+  temporal:
+    profiles: ["temporal"]
+    image: temporalio/temporal:latest
+    command: ["server", "start-dev", "--ip", "0.0.0.0", "--port", "7233", "--ui-port", "8233"]
+    ports:
+      - "7233:7233"
+      - "8233:8233"
+
+volumes:
+  pgdata:
+  sideeye_runs:
+  ollama:
